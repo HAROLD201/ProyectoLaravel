@@ -18,3 +18,4 @@ Route::resource('banners', BannerController::class);
 Route::resource('clientes', ClienteController::class);
 Route::resource('pedidos', PedidoController::class);
 Route::resource('detalle_pedidos', DetallePedidoController::class);
+Route::view('/', 'landing')->name('landing');
