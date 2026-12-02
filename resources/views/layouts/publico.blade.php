@@ -22,22 +22,6 @@
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-white border-bottom">
-        <div class="container">
-            <a class="navbar-brand titulo fs-4 fw-bold" href="#inicio">Jardinería Don Juan</a>
-            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="menu">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#paquetes">Paquetes</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
-                    <li class="nav-item"><a class="btn btn-jardin" href="#contacto">Cotizar</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
     @yield('contenido')
 

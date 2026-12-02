@@ -20,6 +20,26 @@
 
 @section('contenido')
 
+
+    {{-- NAVBAR --}}
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: var(--verde);">
+        <div class="container">
+            <a class="navbar-brand fs-4 fw-bold text-white" style="font-family:'Playfair Display',serif;" href="#inicio">Jardinería Don Juan</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#paquetes">Paquetes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+                    <li class="nav-item"><a class="btn btn-light rounded-pill fw-semibold" style="color:var(--verde);" href="#contacto">Cotizar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
     {{-- HERO --}}
     <header id="inicio" class="hero">
         <div class="container">
