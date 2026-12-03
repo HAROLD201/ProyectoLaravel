@@ -23,8 +23,9 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: var(--verde);">
         <div class="container">
-            <a class="navbar-brand fs-4 fw-bold text-white" style="font-family:'Playfair Display',serif;" href="#inicio">
-                Jardinería Alden Paz
+            <a class="navbar-brand d-flex align-items-center gap-2 fs-4 fw-bold text-white" style="font-family:'Playfair Display',serif;" href="#inicio">
+                    <img src="{{ asset('images/logo-jardineria.png') }}" alt="Logo Jardinería Alden Paz" height="40">
+                    Jardinería Alden Paz
             </a>
 
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
