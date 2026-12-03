@@ -190,9 +190,10 @@
             <div class="row g-4">
                 @for ($i = 1; $i <= 6; $i++)
                     <div class="col-md-6 col-lg-4">
-                        <div class="foto">
-                            Foto {{ $i }}
-                        </div>
+                        <img src="{{ asset('images/jardin' . $i . '.jpg') }}"
+                            alt="Proyecto de jardinería {{ $i }}"
+                            class="w-100 rounded-4"
+                            style="height:240px; object-fit:cover;">
                     </div>
                 @endfor
             </div>
