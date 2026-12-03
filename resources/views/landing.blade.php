@@ -98,33 +98,11 @@
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
-<<<<<<< HEAD
                     <p class="fw-semibold mb-2" style="letter-spacing:.08em; color:#CFE8D4;">JARDINERÍA Y PAISAJISMO</p>
                     <h1 class="display-4 fw-bold mb-3" style="font-family:'Playfair Display',serif;">Diseñamos y Cuidamos el Jardín que Soñaste</h1>
                     <p class="fs-5 mb-4" style="color:#E6F2E8;">Servicios de jardinería y paisajismo para hogares y empresas, desde el diseño hasta el mantenimiento.</p>
                     <a href="#contacto" class="btn btn-light btn-lg rounded-pill fw-semibold" style="color:var(--verde);">Solicitar cotización</a>
                     <a href="#paquetes" class="btn btn-outline-light btn-lg rounded-pill fw-semibold ms-2">Ver paquetes</a>
-=======
-                    <p class="fw-semibold mb-2" style="letter-spacing:.08em; color:#CFE8D4;">
-                        JARDINERÍA Y PAISAJISMO
-                    </p>
-
-                    <h1 class="display-4 fw-bold mb-3" style="font-family:'Playfair Display',serif;">
-                        Diseñamos y cuidamos el jardín que soñaste
-                    </h1>
-
-                    <p class="fs-5 mb-4" style="color:#E6F2E8;">
-                        Servicios de jardinería y paisajismo para hogares y empresas, desde el diseño hasta el mantenimiento.
-                    </p>
-
-                    <a href="#contacto" class="btn btn-light btn-lg rounded-pill fw-semibold" style="color:var(--verde);">
-                        Solicitar cotización
-                    </a>
-
-                    <a href="#paquetes" class="btn btn-outline-light btn-lg rounded-pill fw-semibold ms-2">
-                        Ver paquetes
-                    </a>
->>>>>>> origin/Harold
                 </div>
 
                 <div class="col-lg-6">
@@ -146,17 +124,8 @@
 
     <section id="servicios" class="seccion">
         <div class="container">
-<<<<<<< HEAD
             <h2 class="titulo display-6 fw-bold">Nuestros Servicios</h2>
             <p class="mb-5" style="max-width:560px;">Todo lo que tu jardín necesita en un solo lugar.</p>
-=======
-            <h2 class="titulo display-6 fw-bold">Nuestros servicios</h2>
-
-            <p class="mb-5" style="max-width:560px;">
-                Todo lo que tu jardín necesita en un solo lugar.
-            </p>
-
->>>>>>> origin/Harold
             <div class="row g-4">
                 @foreach ($servicios as $i => $servicio)
                     <div class="col-md-6 col-lg-4">
