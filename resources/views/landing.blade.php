@@ -4,12 +4,12 @@
 
 @php
     $servicios = [
-        ['Diseño de jardines', 'Proyectos a medida según el espacio y tu estilo.'],
+        ['Diseño de Jardines', 'Proyectos a medida según el espacio y tu estilo.'],
         ['Mantenimiento', 'Poda, riego, control de maleza y limpieza periódica.'],
-        ['Instalación de césped', 'Preparación del terreno y siembra de grama natural.'],
-        ['Sistemas de riego', 'Instalación y reparación de riego eficiente.'],
-        ['Poda de árboles', 'Poda segura y retiro de residuos.'],
-        ['Paisajismo', 'Plantas, piedras y zonas de descanso.'],
+        ['Instalación de Césped', 'Preparación del terreno y siembra de grama natural.'],
+        ['Sistemas de Riego', 'Instalación y reparación de riego eficiente.'],
+        ['Poda de Arboles', 'Poda segura y retiro de residuos.'],
+        ['Paisajismo', 'Plantas, Piedras y zonas de descanso.'],
     ];
     $paquetes = [
     ['Básico', 'Mantenimiento mensual de jardines pequeños.', '$50'],
@@ -46,7 +46,7 @@
             <div class="row align-items-center g-5">
                 <div class="col-lg-6">
                     <p class="fw-semibold mb-2" style="letter-spacing:.08em; color:#CFE8D4;">JARDINERÍA Y PAISAJISMO</p>
-                    <h1 class="display-4 fw-bold mb-3" style="font-family:'Playfair Display',serif;">Diseñamos y cuidamos el jardín que soñaste</h1>
+                    <h1 class="display-4 fw-bold mb-3" style="font-family:'Playfair Display',serif;">Diseñamos y Cuidamos el Jardín que Soñaste</h1>
                     <p class="fs-5 mb-4" style="color:#E6F2E8;">Servicios de jardinería y paisajismo para hogares y empresas, desde el diseño hasta el mantenimiento.</p>
                     <a href="#contacto" class="btn btn-light btn-lg rounded-pill fw-semibold" style="color:var(--verde);">Solicitar cotización</a>
                     <a href="#paquetes" class="btn btn-outline-light btn-lg rounded-pill fw-semibold ms-2">Ver paquetes</a>
@@ -61,7 +61,7 @@
     {{-- SERVICIOS --}}
     <section id="servicios" class="seccion">
         <div class="container">
-            <h2 class="titulo display-6 fw-bold">Nuestros servicios</h2>
+            <h2 class="titulo display-6 fw-bold">Nuestros Servicios</h2>
             <p class="mb-5" style="max-width:560px;">Todo lo que tu jardín necesita en un solo lugar.</p>
             <div class="row g-4">
                 @foreach ($servicios as $i => $servicio)
