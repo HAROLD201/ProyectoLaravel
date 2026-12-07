@@ -1,100 +1,111 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
-                    </a>
-                </div>
+<nav x-data="{ open: false }" class="border-b border-white/10 bg-[#205A3C] shadow-md">
+    <div class="mx-auto max-w-full px-5 sm:px-8">
+        <div class="flex h-20 items-center justify-between">
 
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                </div>
+            <div class="flex items-center gap-4">
+                <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
+                    <img src="{{ asset('images/logo-jardineria.png') }}"
+                         alt="Jardinería Alden Paz"
+                         class="h-12 w-12 rounded-full object-cover">
+
+                    <div>
+                        <h1 class="text-lg font-bold tracking-wide text-white">
+                            Jardinería Alden Paz
+                        </h1>
+                        <p class="text-xs text-green-100">
+                            Sistema de administración
+                        </p>
+                    </div>
+                </a>
             </div>
 
-            <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
+            <div class="hidden items-center gap-6 sm:flex">
+
+                <a href="{{ route('landing') }}"
+                   class="rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/15">
+                    Página principal
+                </a>
+
+                <span class="text-sm text-green-100">
+                    Bienvenido, {{ Auth::user()->name }}
+                </span>
+
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+                        <button class="flex items-center gap-3 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20 focus:outline-none">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F3EB] font-bold uppercase text-[#205A3C]">
+                                {{ substr(Auth::user()->name, 0, 1) }}
+                            </span>
 
-                            <div class="ms-1">
-                                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
-                                </svg>
-                            </div>
+                            <span>{{ Auth::user()->name }}</span>
+
+                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
+                            </svg>
                         </button>
                     </x-slot>
 
                     <x-slot name="content">
-                        <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
+                        <div class="border-b border-gray-100 px-4 py-3">
+                            <p class="font-semibold text-gray-800">
+                                {{ Auth::user()->name }}
+                            </p>
+                            <p class="text-xs text-gray-500">
+                                {{ Auth::user()->email }}
+                            </p>
+                        </div>
+
+                        <x-dropdown-link :href="route('landing')">
+                            Página principal
                         </x-dropdown-link>
 
-                        <!-- Authentication -->
+                        <x-dropdown-link :href="route('profile.edit')">
+                            Mi perfil
+                        </x-dropdown-link>
+
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
-
-                            <x-dropdown-link :href="route('logout')"
-                                    onclick="event.preventDefault();
-                                                this.closest('form').submit();">
-                                {{ __('Log Out') }}
-                            </x-dropdown-link>
+                            <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700 transition hover:bg-gray-100">
+                                Cerrar sesión
+                            </button>
                         </form>
                     </x-slot>
                 </x-dropdown>
             </div>
 
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            <div class="flex items-center sm:hidden">
+                <button @click="open = !open" class="rounded-lg p-2 text-white transition hover:bg-white/15">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path x-show="!open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path x-show="open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/>
                     </svg>
                 </button>
             </div>
+
         </div>
     </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
+    <div x-show="open" x-transition class="border-t border-white/10 px-5 pb-5 pt-3 sm:hidden">
+        <div class="mb-4">
+            <p class="font-semibold text-white">{{ Auth::user()->name }}</p>
+            <p class="text-sm text-green-100">{{ Auth::user()->email }}</p>
         </div>
 
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
+        <a href="{{ route('landing') }}"
+           class="block rounded-lg px-4 py-3 text-sm text-white transition hover:bg-white/15">
+            Página principal
+        </a>
 
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
+        <a href="{{ route('profile.edit') }}"
+           class="block rounded-lg px-4 py-3 text-sm text-white transition hover:bg-white/15">
+            Mi perfil
+        </a>
 
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
-            </div>
-        </div>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="w-full rounded-lg px-4 py-3 text-left text-sm text-white transition hover:bg-white/15">
+                Cerrar sesión
+            </button>
+        </form>
     </div>
 </nav>

@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -8,23 +9,25 @@ use App\Http\Controllers\BannerController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\DetallePedidoController;
+use App\Http\Controllers\UsuarioController;
 
 Route::view('/', 'landing')->name('landing');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:admin,empleado'])->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
 });
 
-Route::middleware(['auth', 'role:admin'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
     Route::resource('categorias', CategoriaController::class);
     Route::resource('productos', ProductoController::class);
     Route::resource('banners', BannerController::class);
-    Route::resource('clientes', ClienteController::class);
+    Route::resource('usuarios', UsuarioController::class);
 });
 
-Route::middleware(['auth', 'role:admin,empleado'])->group(function () {
+Route::middleware(['auth', 'verified', 'role:admin,empleado'])->group(function () {
+    Route::resource('clientes', ClienteController::class);
     Route::resource('pedidos', PedidoController::class);
     Route::resource('detalle_pedidos', DetallePedidoController::class);
 });

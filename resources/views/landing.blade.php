@@ -24,8 +24,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: var(--verde);">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fs-4 fw-bold text-white" style="font-family:'Playfair Display',serif;" href="#inicio">
-                    <img src="{{ asset('images/logo-jardineria.png') }}" alt="Logo Jardinería Alden Paz" height="40">
-                    Jardinería Alden Paz
+                <img src="{{ asset('images/logo-jardineria.png') }}" alt="Logo Jardinería Alden Paz" height="40">
+                Jardinería Alden Paz
             </a>
 
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
@@ -74,11 +74,43 @@
                     @endguest
 
                     @auth
-                        <li class="nav-item">
-                            <a class="btn btn-outline-light rounded-pill fw-semibold"
-                               href="{{ route('dashboard') }}">
-                                Mi cuenta
+                        <li class="nav-item dropdown">
+                            <a class="btn btn-outline-light rounded-pill fw-semibold dropdown-toggle"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                {{ Auth::user()->name }}
                             </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                @if (in_array(Auth::user()->rol, ['admin', 'empleado']))
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('dashboard') }}">
+                                            Panel administrativo
+                                        </a>
+                                    </li>
+                                @else
+                                    <li>
+                                        <span class="dropdown-item-text text-secondary">
+                                            Sesión de cliente
+                                        </span>
+                                    </li>
+                                @endif
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="dropdown-item text-danger">
+                                            Cerrar sesión
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
                         </li>
                     @endauth
 
