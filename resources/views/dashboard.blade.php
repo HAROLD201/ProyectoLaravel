@@ -16,14 +16,14 @@
                 </div>
 
                 <nav class="space-y-2 p-4">
-                    <a href="{{ route('dashboard') }}"
-                       class="block rounded-lg bg-white/15 px-4 py-3 font-semibold">
-                        Inicio
+                    <a href="{{ route('landing') }}"
+                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
+                        Página principal
                     </a>
 
-                    <a href="{{ route('landing') }}"
-                       class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
-                        Página principal
+                    <a href="{{ route('dashboard') }}"
+                        class="block rounded-lg bg-white/15 px-4 py-3 font-semibold">
+                            Inicio
                     </a>
 
                     <a href="{{ route('clientes.index') }}"
@@ -31,9 +31,9 @@
                         Clientes
                     </a>
 
-                    <a href="{{ route('pedidos.index') }}"
-                       class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
-                        Pedidos
+                    <a href="{{ route('servicios.index') }}"
+                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('servicios.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        Servicios
                     </a>
 
                     @if ($esAdmin)
@@ -44,11 +44,6 @@
                         <a href="{{ route('categorias.index') }}"
                            class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
                             Categorías
-                        </a>
-
-                        <a href="{{ route('productos.index') }}"
-                           class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
-                            Productos
                         </a>
 
                         <a href="{{ route('banners.index') }}"
@@ -92,7 +87,7 @@
                         </h1>
 
                         <p class="mt-4 max-w-xl text-sm leading-7 text-green-50 sm:text-base">
-                            Administra tu negocio desde un solo lugar. Controla clientes, pedidos y los recursos de tu empresa.
+                            Administra tus clientes, servicios y recursos de Jardinería Alden Paz desde un solo lugar.
                         </p>
 
                         <span class="mt-6 inline-flex rounded-full border border-white/20 bg-white/15 px-4 py-2 text-sm font-semibold capitalize">
@@ -129,20 +124,6 @@
                         </span>
                     </a>
 
-                    <a href="{{ route('pedidos.index') }}"
-                       class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                        <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-yellow-100 text-2xl transition group-hover:bg-yellow-200">
-                            📋
-                        </div>
-                        <h3 class="text-lg font-bold text-gray-800">Pedidos</h3>
-                        <p class="mt-2 text-sm leading-6 text-gray-500">
-                            Consultar y administrar los pedidos del negocio.
-                        </p>
-                        <span class="mt-5 inline-block text-sm font-semibold text-[#205A3C]">
-                            Ir al módulo →
-                        </span>
-                    </a>
-
                     @if ($esAdmin)
                         <a href="{{ route('categorias.index') }}"
                            class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
@@ -152,20 +133,6 @@
                             <h3 class="text-lg font-bold text-gray-800">Categorías</h3>
                             <p class="mt-2 text-sm leading-6 text-gray-500">
                                 Administrar las categorías del negocio.
-                            </p>
-                            <span class="mt-5 inline-block text-sm font-semibold text-[#205A3C]">
-                                Ir al módulo →
-                            </span>
-                        </a>
-
-                        <a href="{{ route('productos.index') }}"
-                           class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                            <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-purple-100 text-2xl transition group-hover:bg-purple-200">
-                                🌱
-                            </div>
-                            <h3 class="text-lg font-bold text-gray-800">Productos</h3>
-                            <p class="mt-2 text-sm leading-6 text-gray-500">
-                                Administrar los productos disponibles.
                             </p>
                             <span class="mt-5 inline-block text-sm font-semibold text-[#205A3C]">
                                 Ir al módulo →

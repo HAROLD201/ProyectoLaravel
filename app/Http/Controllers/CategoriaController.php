@@ -4,12 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Categoria;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CategoriaController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $categorias = Categoria::all();
+        $categorias = Categoria::query()
+            ->when($request->buscar, function ($query, $buscar) {
+                $query->where(function ($q) use ($buscar) {
+                    $q->where('nombre', 'like', "%{$buscar}%")
+                      ->orWhere('descripcion', 'like', "%{$buscar}%");
+                });
+            })
+            ->orderBy('id', 'desc')
+            ->paginate(10)
+            ->withQueryString();
 
         return view('categorias.index', compact('categorias'));
     }
@@ -21,16 +31,19 @@ class CategoriaController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'nombre' => 'required|string|max:100',
-            'descripcion' => 'nullable|string',
-            'imagen' => 'nullable|string|max:255',
+        $datos = $request->validate([
+            'nombre' => ['required', 'string', 'max:100'],
+            'descripcion' => ['nullable', 'string'],
+            'imagen' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
-        Categoria::create($request->all());
+        if ($request->hasFile('imagen')) {
+            $datos['imagen'] = $request->file('imagen')->store('categorias', 'public');
+        }
 
-        return redirect()
-            ->route('categorias.index')
+        Categoria::create($datos);
+
+        return redirect()->route('categorias.index')
             ->with('success', 'Categoría creada correctamente.');
     }
 
@@ -46,25 +59,40 @@ class CategoriaController extends Controller
 
     public function update(Request $request, Categoria $categoria)
     {
-        $request->validate([
-            'nombre' => 'required|string|max:100',
-            'descripcion' => 'nullable|string',
-            'imagen' => 'nullable|string|max:255',
+        $datos = $request->validate([
+            'nombre' => ['required', 'string', 'max:100'],
+            'descripcion' => ['nullable', 'string'],
+            'imagen' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ]);
 
-        $categoria->update($request->all());
+        if ($request->hasFile('imagen')) {
+            if ($categoria->imagen) {
+                Storage::disk('public')->delete($categoria->imagen);
+            }
 
-        return redirect()
-            ->route('categorias.index')
+            $datos['imagen'] = $request->file('imagen')->store('categorias', 'public');
+        }
+
+        $categoria->update($datos);
+
+        return redirect()->route('categorias.index')
             ->with('success', 'Categoría actualizada correctamente.');
     }
 
     public function destroy(Categoria $categoria)
     {
+        if ($categoria->servicios()->exists()) {
+            return redirect()->route('categorias.index')
+                ->with('error', 'No puedes eliminar esta categoría porque tiene servicios asociados.');
+        }
+
+        if ($categoria->imagen) {
+            Storage::disk('public')->delete($categoria->imagen);
+        }
+
         $categoria->delete();
 
-        return redirect()
-            ->route('categorias.index')
+        return redirect()->route('categorias.index')
             ->with('success', 'Categoría eliminada correctamente.');
     }
 }

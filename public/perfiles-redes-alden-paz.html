@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfiles sociales | Jardinería Alden Paz</title>
+<style>
+.volver-inicio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+    padding: 9px 18px;
+    background: #E7EFE5;
+    color: #205A3C;
+    text-decoration: none;
+    border: 1px solid #D5E3D2;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all .2s ease;
+}
+
+.volver-inicio:hover {
+    background: #205A3C;
+    color: white;
+    transform: translateY(-2px);
+}
+:root{--green:#205a3c;--green2:#2e704b;--cream:#f5f3eb;--ink:#20251f;--muted:#777e76;--line:#e6e8e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}
+.top{padding:30px 20px 18px;text-align:center}
+.top .eyebrow{color:var(--green2);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.top h1{margin:8px 0 6px;font-family:Georgia,serif;font-size:clamp(27px,4vw,40px);font-weight:500}
+.top p{margin:0;color:var(--muted);font-size:14px}
+.tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 16px 24px}
+.tab{border:1px solid #d9ded7;background:#fff;color:#455047;border-radius:30px;padding:11px 19px;font-weight:700;transition:.2s}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 6px 18px #205a3c2b}
+main{max-width:1100px;margin:0 auto;padding:0 18px 50px}
+.panel{display:none;animation:fade .25s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.frame{margin:0 auto;background:#fff;border:1px solid #e2e5df;overflow:hidden;box-shadow:0 16px 45px #253b2c12}
+.brandline{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:800}
+.logo{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:white;font-size:18px}
+.handle{color:var(--muted);font-size:13px;font-weight:500}
+.avatar{width:104px;height:104px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#e6b65c,#2e704b,#a4c98e);flex:none}
+.avatar-in{width:100%;height:100%;border:4px solid white;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#dce9d6,#799e70);font-size:43px}
+.profile{display:flex;align-items:center;gap:28px;padding:28px 7%;max-width:760px;margin:auto}
+.profile-info{flex:1}
+.profile-head{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.profile-head h2{font-size:22px;font-weight:400;margin:0}
+.pill{background:#f0f2ef;border-radius:6px;padding:7px 13px;font-size:12px;font-weight:700}
+.stats{display:flex;gap:30px;margin:22px 0;font-size:14px}
+.stats b{font-size:16px}
+.bio{font-size:14px;line-height:1.6}
+.bio strong{display:block}
+.bio a{color:#477b58;text-decoration:none}
+.actions{display:flex;gap:8px;margin-top:16px}
+.action{border:0;border-radius:7px;background:#efefef;padding:9px 15px;font-size:13px;font-weight:700}
+.action.primary{background:var(--green);color:white}
+.highlights{display:flex;gap:25px;padding:0 7% 25px;overflow:auto}
+.highlight{text-align:center;font-size:12px;white-space:nowrap}
+.highlight .bubble{width:66px;height:66px;border:1px solid #d9ded7;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#f3f6ef;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-top:1px solid var(--line)}
+.post{aspect-ratio:1;position:relative;overflow:hidden;background:#dfe8d9}
+.post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.post:hover img{transform:scale(1.05)}
+.post span{position:absolute;right:10px;top:10px;color:white;text-shadow:0 1px 5px #000;font-size:18px}
+.ig{max-width:850px}
+.ig .brandline{justify-content:center}
+.fb{max-width:900px;border-radius:10px}
+.cover{height:230px;background:linear-gradient(120deg,#294e37aa,#1e3a2bbb),url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=85') center/cover;position:relative}
+.fb-profile{display:flex;align-items:end;gap:18px;padding:0 28px 18px}
+.fb-avatar{width:132px;height:132px;border:5px solid white;border-radius:50%;background:#dbe8d5;display:grid;place-items:center;font-size:55px;margin-top:-55px;z-index:1}
+.fb-name{flex:1;padding-top:12px}
+.fb-name h2{margin:0 0 5px;font-size:26px}
+.fb-name p{margin:0;color:var(--muted);font-size:14px}
+.fb-buttons{display:flex;gap:8px;padding-bottom:5px}
+.fb-nav{display:flex;gap:26px;padding:0 28px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:#69736a}
+.fb-nav span{padding:16px 0}
+.fb-nav span:first-child{color:var(--green);border-bottom:3px solid var(--green)}
+.fb-body{background:#f0f2f5;padding:18px;display:grid;grid-template-columns: .85fr 1.5fr;gap:16px}
+.fb-card{background:#fff;border-radius:9px;padding:18px;margin-bottom:14px}
+.fb-card h3{font-size:17px;margin:0 0 13px}
+.fb-card p{font-size:14px;line-height:1.5;margin:8px 0;color:#4f5850}
+.fb-posthead{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.mini-avatar{width:40px;height:40px;border-radius:50%;background:#dce9d6;display:grid;place-items:center;font-size:21px}
+.fb-post img{width:100%;max-height:330px;object-fit:cover;border-radius:5px;margin-top:14px}
+.tiktok{max-width:800px;border-radius:12px;background:#111;color:#fff;border:1px solid #292929}
+.tt-top{padding:17px 22px;border-bottom:1px solid #303030;display:flex;justify-content:space-between;align-items:center}
+.tt-logo{font-size:21px;font-weight:900;letter-spacing:-1px}
+.tt-logo span{color:#25f4ee;text-shadow:2px 0 #fe2c55}
+.tt-profile{text-align:center;padding:30px 20px 22px}
+.tt-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:43px;background:linear-gradient(140deg,#b7d6a8,#426b4c);border:3px solid #333}
+.tt-profile h2{font-size:22px;margin:0 0 4px}
+.tt-user{color:#aaa;font-size:13px}
+.tt-stats{display:flex;justify-content:center;gap:32px;margin:20px 0}
+.tt-stats b{display:block;font-size:18px}
+.tt-stats small{color:#aaa}
+.tt-bio{font-size:14px;line-height:1.5;color:#ddd}
+.tt-actions{display:flex;justify-content:center;gap:9px;margin:18px 0}
+.tt-actions .action{background:#292929;color:white}
+.tt-actions .primary{background:#fe2c55}
+.tt-tabs{display:flex;justify-content:center;gap:70px;border-bottom:1px solid #333;color:#aaa;font-size:13px;font-weight:700}
+.tt-tabs span{padding:14px 0}
+.tt-tabs span:first-child{color:white;border-bottom:2px solid white}
+.tt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-top:2px}
+.tt-video{aspect-ratio:3/4;position:relative;overflow:hidden;background:#263c2d}
+.tt-video img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.tt-video label{position:absolute;bottom:8px;left:9px;font-size:12px;text-shadow:0 1px 4px #000}
+.note{text-align:center;color:#7a8179;font-size:12px;padding:17px 10px 0}
+@media(max-width:650px){
+ .profile{padding:22px 15px;gap:15px;align-items:flex-start}.avatar{width:82px;height:82px}.avatar-in{font-size:34px}
+ .profile-head{display:block}.profile-head h2{font-size:18px;margin-bottom:8px}.stats{gap:14px;margin:15px 0;font-size:12px}.stats b{font-size:14px}
+ .highlights{gap:15px;padding-left:15px}.highlight .bubble{width:57px;height:57px}
+ .cover{height:155px}.fb-profile{padding:0 14px 14px;gap:10px;flex-wrap:wrap}.fb-avatar{width:95px;height:95px;font-size:40px;margin-top:-40px}.fb-name h2{font-size:20px}.fb-buttons{width:100%}.fb-nav{gap:17px;padding:0 14px;font-size:12px;overflow:auto}.fb-body{grid-template-columns:1fr;padding:10px}.fb-body .fb-card:first-child{margin-bottom:0}
+ .tt-stats{gap:22px}.tt-tabs{gap:45px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+    <a href="/" class="volver-inicio">
+        <i>←</i> Página principal
+    </a>
+  <div class="eyebrow">Jardinería y paisajismo</div>
+  <h1>Jardinería Alden Paz</h1>
+  <p>Así se verían nuestros perfiles en redes sociales</p>
+</header>
+<nav class="tabs" aria-label="Seleccionar red social">
+  <button class="tab active" data-target="instagram">◎ Instagram</button>
+  <button class="tab" data-target="facebook">f Facebook</button>
+  <button class="tab" data-target="tiktok">♪ TikTok</button>
+</nav>
+<main>
+<section class="panel active" id="instagram">
+ <div class="frame ig">
+  <div class="brandline"><div class="logo">🌿</div><div>Instagram <div class="handle">Vista de perfil</div></div></div>
+  <div class="profile">
+   <div class="avatar"><div class="avatar-in">🌱</div></div>
+   <div class="profile-info">
+    <div class="profile-head"><h2>jardineria.aldenpaz</h2><button class="action primary">Seguir</button><button class="action">Mensaje</button></div>
+    <div class="stats"><span><b>48</b> publicaciones</span><span><b>2,450</b> seguidores</span><span><b>380</b> seguidos</span></div>
+    <div class="bio"><strong>Jardinería Alden Paz 🌿</strong>Diseño, mantenimiento y transformación de jardines.<br>Hacemos de tus espacios un lugar especial 🌳<br><a href="#">📍 Honduras · Contacto por mensaje</a></div>
+   </div>
+  </div>
+  <div class="highlights">
+   <div class="highlight"><div class="bubble">🌳</div>Proyectos</div><div class="highlight"><div class="bubble">🌼</div>Jardines</div><div class="highlight"><div class="bubble">✂️</div>Poda</div><div class="highlight"><div class="bubble">💧</div>Riego</div><div class="highlight"><div class="bubble">⭐</div>Clientes</div>
+  </div>
+  <div class="grid">
+   <div class="post"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=85" alt="Plantas y jardinería"><span>▣</span></div>
+   <div class="post"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=85" alt="Jardín verde"></div>
+   <div class="post"><img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=85" alt="Paisajismo"></div>
+   <div class="post"><img src="https://images.unsplash.com/photo-1599685315640-9ec3c7a5a6b8?auto=format&fit=crop&w=600&q=85" alt="Flores"></div>
+   <div class="post"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=600&q=85" alt="Plantas"></div>
+   <div class="post"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=600&q=85" alt="Planta decorativa"></div>
+  </div>
+ </div>
+</section>
+<section class="panel" id="facebook">
+ <div class="frame fb">
+  <div class="brandline"><div class="logo">f</div><div>Facebook <div class="handle">Vista de página</div></div></div>
+  <div class="cover"></div>
+  <div class="fb-profile">
+   <div class="fb-avatar">🌿</div>
+   <div class="fb-name"><h2>Jardinería Alden Paz</h2><p>Diseño de jardines · Paisajismo · Mantenimiento</p><p>2.4 mil seguidores · 120 seguidos</p></div>
+   <div class="fb-buttons"><button class="action primary">👍 Seguir</button><button class="action">✉ Mensaje</button></div>
+  </div>
+  <div class="fb-nav"><span>Publicaciones</span><span>Información</span><span>Fotos</span><span>Videos</span><span>Más</span></div>
+  <div class="fb-body">
+   <div>
+    <div class="fb-card"><h3>Información</h3><p>🌱 Servicios profesionales de jardinería y paisajismo.</p><p>📍 Honduras</p><p>📞 Contáctanos por mensaje</p><p>🕒 Atención: consultar disponibilidad</p></div>
+    <div class="fb-card"><h3>Presentación</h3><p>Transformamos espacios exteriores en ambientes verdes, agradables y llenos de vida.</p></div>
+   </div>
+   <div>
+    <div class="fb-card fb-post">
+     <div class="fb-posthead"><div class="mini-avatar">🌱</div><div>Jardinería Alden Paz<br><span class="handle">Publicado recientemente · 🌎</span></div></div>
+     <p>¡Un jardín cuidado transforma cualquier espacio! 🌿 Mira algunas ideas para darle nueva vida a tu hogar.</p>
+     <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1000&q=85" alt="Trabajo de jardinería">
+     <p>👍 Me gusta · 💬 Comentar · ↗ Compartir</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="panel" id="tiktok">
+ <div class="frame tiktok">
+  <div class="tt-top"><div class="tt-logo"><span>♪</span> TikTok</div><div class="handle">Perfil</div></div>
+  <div class="tt-profile">
+   <div class="tt-avatar">🌿</div>
+   <h2>Jardinería Alden Paz</h2><div class="tt-user">@jardineria.aldenpaz</div>
+   <div class="tt-stats"><div><b>125</b><small>Siguiendo</small></div><div><b>8,720</b><small>Seguidores</small></div><div><b>56.3K</b><small>Me gusta</small></div></div>
+   <div class="tt-bio">🌱 Jardinería y paisajismo<br>🌳 Transformamos tus espacios verdes<br>📍 Honduras</div>
+   <div class="tt-actions"><button class="action primary">Seguir</button><button class="action">Mensaje</button><button class="action">⌄</button></div>
+  </div>
+  <div class="tt-tabs"><span>▦ Videos</span><span>♡ Me gusta</span></div>
+  <div class="tt-grid">
+   <div class="tt-video"><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=500&q=85" alt="Jardín"><label>▶ 12.4K · Transformación de jardín 🌱</label></div>
+   <div class="tt-video"><img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=500&q=85" alt="Paisajismo"><label>▶ 8,230 · Antes y después</label></div>
+   <div class="tt-video"><img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=500&q=85" alt="Plantas"><label>▶ 6,105 · Consejos para tus plantas</label></div>
+   <div class="tt-video"><img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=500&q=85" alt="Jardinería"><label>▶ 4,890 · Mantenimiento</label></div>
+   <div class="tt-video"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=500&q=85" alt="Jardín"><label>▶ 3,450 · Un espacio más verde</label></div>
+   <div class="tt-video"><img src="https://images.unsplash.com/photo-1599685315640-9ec3c7a5a6b8?auto=format&fit=crop&w=500&q=85" alt="Flores"><label>▶ 2,980 · Flores de temporada</label></div>
+  </div>
+ </div>
+</section>
+<p class="note">Prototipo visual de demostración. Los nombres de usuario, estadísticas, publicaciones y datos de contacto son ejemplos; no representan cuentas reales.</p>
+</main>
+<script>
+const tabs=document.querySelectorAll('.tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(tab=>tab.addEventListener('click',()=>{
+ tabs.forEach(item=>item.classList.toggle('active',item===tab));
+ panels.forEach(panel=>panel.classList.toggle('active',panel.id===tab.dataset.target));
+}));
+</script>
+</body>
+</html>
