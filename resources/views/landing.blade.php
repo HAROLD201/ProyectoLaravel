@@ -147,6 +147,7 @@
         </div>
     </section>
 
+    
     <section id="paquetes" class="seccion fondo-menta">
         <div class="container">
             <h2 class="titulo display-6 fw-bold">Paquetes</h2>
