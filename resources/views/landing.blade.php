@@ -28,13 +28,12 @@
                 Jardinería Alden Paz
             </a>
 
-            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-
                     <li class="nav-item">
                         <a class="nav-link" href="#servicios">Servicios</a>
                     </li>
@@ -121,44 +120,135 @@
                             Cotizar
                         </a>
                     </li>
-
                 </ul>
             </div>
         </div>
     </nav>
 
-    <header id="inicio" class="hero">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-6">
-                    <p class="fw-semibold mb-2" style="letter-spacing:.08em; color:#CFE8D4;">JARDINERÍA Y PAISAJISMO</p>
-                    <h1 class="display-4 fw-bold mb-3" style="font-family:'Playfair Display',serif;">Diseñamos y Cuidamos el Jardín que Soñaste</h1>
-                    <p class="fs-5 mb-4" style="color:#E6F2E8;">Servicios de jardinería y paisajismo para hogares y empresas, desde el diseño hasta el mantenimiento.</p>
-                    <a href="#contacto" class="btn btn-light btn-lg rounded-pill fw-semibold" style="color:var(--verde);">Solicitar cotización</a>
-                    <a href="#paquetes" class="btn btn-outline-light btn-lg rounded-pill fw-semibold ms-2">Ver paquetes</a>
-                </div>
+    @if($banners->isNotEmpty())
+        <section id="inicio" class="carrusel" aria-label="Promociones y servicios">
+            <div class="cinta">
+                @foreach($banners as $banner)
+                    <article class="slide">
+                        <img class="slide-image"
+                             src="{{ asset($banner->imagen) }}"
+                             alt="{{ $banner->titulo }}">
 
-                <div class="col-lg-6">
-                    <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
-                        <video
-                            class="w-100 h-100"
-                            autoplay
-                            loop
-                            playsinline
-                            controls>
-                            <source src="{{ asset('videos/jardineria.mp4') }}" type="video/mp4">
-                            Tu navegador no puede reproducir este video.
-                        </video>
+                        <div class="slide-overlay"></div>
+
+                        <div class="container slide-content">
+                            <p class="fw-semibold mb-2" style="letter-spacing:.08em; color:#CFE8D4;">
+                                JARDINERÍA Y PAISAJISMO
+                            </p>
+
+                            <h1>{{ $banner->titulo }}</h1>
+
+                            @if($banner->descripcion)
+                                <p class="lead">{{ $banner->descripcion }}</p>
+                            @endif
+
+                            @if($banner->enlace)
+                                <a href="{{ $banner->enlace }}"
+                                   class="btn btn-light btn-lg rounded-pill fw-semibold">
+                                    Conocer más
+                                </a>
+                            @else
+                                <a href="#contacto"
+                                   class="btn btn-light btn-lg rounded-pill fw-semibold">
+                                    Solicitar cotización
+                                </a>
+                            @endif
+
+                            <a href="#paquetes"
+                               class="btn btn-outline-light btn-lg rounded-pill fw-semibold ms-2">
+                                Ver paquetes
+                            </a>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @else
+        <header id="inicio" class="hero">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <p class="fw-semibold mb-2" style="letter-spacing:.08em; color:#CFE8D4;">
+                            JARDINERÍA Y PAISAJISMO
+                        </p>
+
+                        <h1 class="display-4 fw-bold mb-3" style="font-family:'Playfair Display',serif;">
+                            Diseñamos y Cuidamos el Jardín que Soñaste
+                        </h1>
+
+                        <p class="fs-5 mb-4" style="color:#E6F2E8;">
+                            Servicios de jardinería y paisajismo para hogares y empresas, desde el diseño hasta el mantenimiento.
+                        </p>
+
+                        <a href="#contacto"
+                           class="btn btn-light btn-lg rounded-pill fw-semibold"
+                           style="color:var(--verde);">
+                            Solicitar cotización
+                        </a>
+
+                        <a href="#paquetes"
+                           class="btn btn-outline-light btn-lg rounded-pill fw-semibold ms-2">
+                            Ver paquetes
+                        </a>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+                            <video class="w-100 h-100" autoplay loop playsinline controls>
+                                <source src="{{ asset('videos/jardineria.mp4') }}" type="video/mp4">
+                                Tu navegador no puede reproducir este video.
+                            </video>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </header>
+        </header>
+    @endif
+
+    @if($banners->isNotEmpty())
+        <section class="seccion">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <h2 class="titulo display-6 fw-bold">
+                            Diseñamos y Cuidamos el Jardín que Soñaste
+                        </h2>
+
+                        <p class="fs-5">
+                            Servicios de jardinería y paisajismo para hogares y empresas, desde el diseño hasta el mantenimiento.
+                        </p>
+
+                        <a href="#contacto" class="btn btn-jardin">
+                            Solicitar cotización
+                        </a>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="ratio ratio-16x9 rounded-4 overflow-hidden shadow">
+                            <video class="w-100 h-100" autoplay loop playsinline controls>
+                                <source src="{{ asset('videos/jardineria.mp4') }}" type="video/mp4">
+                                Tu navegador no puede reproducir este video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    @endif
 
     <section id="servicios" class="seccion">
         <div class="container">
             <h2 class="titulo display-6 fw-bold">Nuestros Servicios</h2>
-            <p class="mb-5" style="max-width:560px;">Todo lo que tu jardín necesita en un solo lugar.</p>
+
+            <p class="mb-5" style="max-width:560px;">
+                Todo lo que tu jardín necesita en un solo lugar.
+            </p>
+
             <div class="row g-4">
                 @foreach ($servicios as $i => $servicio)
                     <div class="col-md-6 col-lg-4">
@@ -224,9 +314,9 @@
                 @for ($i = 1; $i <= 6; $i++)
                     <div class="col-md-6 col-lg-4">
                         <img src="{{ asset('images/jardin' . $i . '.jpg') }}"
-                            alt="Proyecto de jardinería {{ $i }}"
-                            class="w-100 rounded-4"
-                            style="height:240px; object-fit:cover;">
+                             alt="Proyecto de jardinería {{ $i }}"
+                             class="w-100 rounded-4"
+                             style="height:240px; object-fit:cover;">
                     </div>
                 @endfor
             </div>
@@ -236,7 +326,6 @@
     <section id="contacto" class="seccion fondo-menta">
         <div class="container">
             <div class="row g-5">
-
                 <div class="col-lg-6">
                     <h2 class="titulo display-6 fw-bold">
                         Solicita tu cotización
@@ -261,7 +350,6 @@
 
                 <div class="col-lg-6">
                     <div class="tarjeta">
-
                         <div class="mb-3">
                             <label for="nombre" class="form-label">Nombre</label>
                             <input id="nombre" type="text" class="form-control">
@@ -280,10 +368,8 @@
                         <button type="button" class="btn btn-jardin">
                             Enviar solicitud
                         </button>
-
                     </div>
                 </div>
-
             </div>
         </div>
     </section>

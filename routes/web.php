@@ -1,7 +1,7 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Banner;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\ProductoController;
@@ -11,7 +11,14 @@ use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\DetallePedidoController;
 use App\Http\Controllers\UsuarioController;
 
-Route::view('/', 'landing')->name('landing');
+Route::get('/', function () {
+    $banners = Banner::query()
+        ->where('activo', true)
+        ->orderBy('orden')
+        ->get();
+
+    return view('landing', compact('banners'));
+})->name('landing');
 
 Route::middleware(['auth', 'verified', 'role:admin,empleado'])->group(function () {
     Route::get('/dashboard', function () {

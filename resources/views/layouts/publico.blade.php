@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('titulo', 'Jardinería Don Juan')</title>
+    <title>@yield('titulo', 'Jardinería Alden Paz')</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         :root { --verde: #1F5C3A; --verde-oscuro: #17472D; --menta: #EDF3EA; }
         html { scroll-behavior: smooth; }
@@ -26,7 +27,7 @@
     @yield('contenido')
 
     <footer class="text-center text-white py-4" style="background:#17261D;">
-        <small>© 2026 Jardinería Don Juan. Todos los derechos reservados.</small>
+        <small>© 2026 Jardinería Alden Paz. Todos los derechos reservados.</small>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
