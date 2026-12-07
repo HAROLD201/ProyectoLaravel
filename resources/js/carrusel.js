@@ -48,7 +48,7 @@ class Carrusel {
             this.currentSlideIndex += 2;
         }
 
-        const transitionValue = `-${this.currentSlideIndex * 100}vw`;
+        const transitionValue = `-${this.currentSlideIndex * 100}%`;
 
         this.cinta.style.transform = `translateX(${transitionValue})`;
 
@@ -120,5 +120,7 @@ class Carrusel {
 
 document.addEventListener("DOMContentLoaded", ()=>{
     const carruselNode = document.querySelector(".carrusel");
-    let carruselInstance = new Carrusel(carruselNode);
+    if (carruselNode && carruselNode.querySelectorAll(".slide").length > 1) {
+        new Carrusel(carruselNode);
+    }
 });
