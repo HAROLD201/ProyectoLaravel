@@ -3,20 +3,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Cliente extends Model
 {
     protected $fillable = [
         'nombre',
+        'tipo_cliente',
         'identidad',
         'email',
         'telefono',
         'direccion',
+        'nombre_empresa',
+        'estado',
     ];
-
-    public function pedidos(): HasMany
-    {
-        return $this->hasMany(Pedido::class);
-    }
 }

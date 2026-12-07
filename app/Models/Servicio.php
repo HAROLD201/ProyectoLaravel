@@ -4,36 +4,34 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-class Producto extends Model
+class Servicio extends Model
 {
+    protected $table = 'servicios';
+
     protected $fillable = [
         'categoria_id',
         'nombre',
         'descripcion',
         'precio',
-        'stock',
         'imagen',
+        'duracion_estimada',
         'estado',
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'precio' => 'decimal:2',
-            'stock' => 'integer',
-            'estado' => 'boolean',
-        ];
-    }
 
     public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class);
     }
 
-    public function detallesPedido(): HasMany
+    public function paquetes(): BelongsToMany
     {
-        return $this->hasMany(DetallePedido::class);
+        return $this->belongsToMany(
+            Paquete::class,
+            'paquete_servicio',
+            'servicio_id',
+            'paquete_id'
+        )->withTimestamps();
     }
 }
