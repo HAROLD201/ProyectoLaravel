@@ -10,32 +10,38 @@
 
             <aside class="w-full bg-[#205A3C] text-white md:min-h-screen md:w-64">
                 <div class="border-b border-white/20 p-6">
-                    <h1 class="text-xl font-bold">Alden Paz</h1>
+                    <h1 class="text-xl font-bold">Dashboard</h1>
                     <p class="mt-1 text-sm text-green-100">
                         Sistema de administración
                     </p>
                 </div>
 
                 <nav class="space-y-2 p-4">
-                    <a href="{{ route('landing') }}"
-                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
+                    <a href="{{ route('landing') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
                         Página principal
                     </a>
 
-                    <a href="{{ route('dashboard') }}"
-                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
+                    <a href="{{ route('dashboard') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
                         Inicio
                     </a>
 
-                    <a href="{{ route('clientes.index') }}"
-                       class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('clientes.*') ? 'bg-white/15 font-semibold' : '' }}">
+                    <a href="{{ route('clientes.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('clientes.*') ? 'bg-white/15 font-semibold' : '' }}">
                         Clientes
                     </a>
 
-                    <a href="{{ route('servicios.index') }}"
-                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('servicios.*') ? 'bg-white/15 font-semibold' : '' }}">
+                    <a href="{{ route('servicios.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('servicios.*') ? 'bg-white/15 font-semibold' : '' }}">
                         Servicios
                     </a>
+
+                    <a href="{{ route('equipos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('equipos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        🛠️ Herramientas y equipos
+                    </a>
+
+                    {{--
+                    <a href="{{ route('proyectos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('proyectos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        Proyectos
+                    </a>
+                    --}}
 
                     @if ($esAdmin)
                         <div class="px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-wider text-green-200">
@@ -48,6 +54,10 @@
 
                         <a href="{{ route('banners.index') }}" class="block rounded-lg px-4 py-3 hover:bg-white/15">
                             Banners
+                        </a>
+
+                        <a href="{{ route('paquetes.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('paquetes.*') ? 'bg-white/15 font-semibold' : '' }}">
+                            Paquetes
                         </a>
 
                         <a href="{{ route('usuarios.index') }}" class="block rounded-lg px-4 py-3 hover:bg-white/15">

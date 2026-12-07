@@ -36,6 +36,11 @@
                         Servicios
                     </a>
 
+                    <a href="{{ route('equipos.index') }}"
+                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('equipos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        🛠️ Herramientas y equipos
+                    </a>
+
                     @if ($esAdmin)
                         <div class="px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-wider text-green-200">
                             Administración
@@ -123,6 +128,36 @@
                             Ir al módulo →
                         </span>
                     </a>
+
+
+                    <a href="{{ route('servicios.index') }}"
+                        class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                        <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-green-100 text-2xl transition group-hover:bg-green-200">
+                        🌱             
+                         </div>
+                        <h3 class="text-lg font-bold text-gray-800">Servicios</h3>
+                        <p class="mt-2 text-sm leading-6 text-gray-500">
+                            Consultar, registrar, editar y administrar servicios de jardinería.
+                        </p>
+                        <span class="mt-5 inline-block text-sm font-semibold text-[#205A3C]">
+                            Ir al módulo →
+                        </span>
+                    </a>
+
+                    <a href="{{ route('equipos.index') }}"
+                        class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                        <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-amber-100 text-2xl transition group-hover:bg-amber-200">
+                        🛠️
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800">Herramientas y equipos</h3>
+                        <p class="mt-2 text-sm leading-6 text-gray-500">
+                            Consultar, registrar y administrar herramientas y equipos.
+                        </p>
+                        <span class="mt-5 inline-block text-sm font-semibold text-[#205A3C]">
+                        Ir al módulo →
+                        </span>
+                    </a>
+
 
                     @if ($esAdmin)
                         <a href="{{ route('categorias.index') }}"

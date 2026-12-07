@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Servicio extends Model
 {
@@ -22,5 +23,15 @@ class Servicio extends Model
     public function categoria(): BelongsTo
     {
         return $this->belongsTo(Categoria::class);
+    }
+
+    public function paquetes(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Paquete::class,
+            'paquete_servicio',
+            'servicio_id',
+            'paquete_id'
+        )->withTimestamps();
     }
 }

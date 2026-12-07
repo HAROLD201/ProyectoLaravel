@@ -3,6 +3,9 @@
 use Illuminate\Support\Facades\Route;
 use App\Models\Banner;
 use App\Models\Servicio;
+use App\Models\Paquete;
+use App\Http\Controllers\PaqueteController;
+use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ServicioController;
 use App\Http\Controllers\CategoriaController;
@@ -21,7 +24,12 @@ Route::get('/', function () {
         ->orderBy('nombre')
         ->get();
 
-    return view('landing', compact('banners', 'servicios'));
+    $paquetes = Paquete::with('servicios')
+        ->where('estado', 'activo')
+        ->orderBy('precio')
+        ->get();
+
+    return view('landing', compact('banners', 'servicios', 'paquetes'));
 })->name('landing');
 
 Route::middleware(['auth', 'verified', 'role:admin,empleado'])->group(function () {
@@ -32,13 +40,15 @@ Route::middleware(['auth', 'verified', 'role:admin,empleado'])->group(function (
 
 Route::middleware(['auth', 'verified', 'role:admin'])->group(function () {
     Route::resource('categorias', CategoriaController::class);
-    Route::resource('servicios', ServicioController::class);
     Route::resource('banners', BannerController::class);
     Route::resource('usuarios', UsuarioController::class);
+    Route::resource('paquetes', PaqueteController::class);
 });
 
 Route::middleware(['auth', 'verified', 'role:admin,empleado'])->group(function () {
     Route::resource('clientes', ClienteController::class);
+    Route::resource('servicios', ServicioController::class);
+    Route::resource('equipos', EquipoController::class);
 });
 
 Route::middleware('auth')->group(function () {

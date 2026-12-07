@@ -4,14 +4,6 @@
 
 @section('contenido')
 
-@php
-    $paquetes = [
-        ['Básico', 'Mantenimiento mensual de jardines pequeños.', '$50'],
-        ['Premium', 'Mantenimiento, poda y riego para hogares.', '$120'],
-        ['Empresarial', 'Cuidado integral para empresas e instituciones.', '$300'],
-    ];
-@endphp
-
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background: var(--verde);">
         <div class="container">
 
@@ -202,42 +194,73 @@
         </div>
     </section>
 
-    <section id="paquetes" class="seccion fondo-menta">
-        <div class="container">
+    
+<section id="paquetes" class="seccion fondo-menta">
+    <div class="container">
 
-            <h2 class="titulo display-6 fw-bold">Nuestros Paquetes</h2>
+        <h2 class="titulo display-6 fw-bold">Nuestros Paquetes</h2>
 
-            <p class="mb-5">
-                Elige el plan que mejor se adapte a tu espacio.
-            </p>
+        <p class="mb-5">
+            Elige el paquete que mejor se adapte a tu espacio.
+        </p>
 
-            <div class="row g-4">
-                @foreach ($paquetes as $paquete)
-                    <div class="col-md-4">
-                        <div class="tarjeta d-flex flex-column {{ $paquete[0] === 'Premium' ? 'border-2 border-success' : '' }}">
+        <div class="row g-4">
 
-                            <h3 class="h5">{{ $paquete[0] }}</h3>
+            @forelse ($paquetes as $paquete)
 
-                            <p class="fs-3 fw-semibold" style="color:var(--verde);">
-                                {{ $paquete[2] }}
-                                <small class="fs-6 text-secondary">/ mes</small>
-                            </p>
+                <div class="col-md-6 col-lg-4">
+                    <div class="tarjeta d-flex flex-column h-100">
 
-                            <p class="text-secondary">
-                                {{ $paquete[1] }}
-                            </p>
+                        @if($paquete->imagen)
+                            <img src="{{ asset('storage/'.$paquete->imagen) }}"
+                                 alt="{{ $paquete->nombre }}"
+                                 class="w-100 rounded-3 mb-3"
+                                 style="height:200px; object-fit:cover;">
+                        @endif
 
-                            <a href="#contacto" class="btn btn-jardin mt-auto align-self-start">
-                                Cotizar
-                            </a>
+                        <h3 class="h5">{{ $paquete->nombre }}</h3>
 
-                        </div>
+                        <p class="fs-3 fw-semibold" style="color:var(--verde);">
+                            L {{ number_format($paquete->precio, 2) }}
+                        </p>
+
+                        <p class="text-secondary">
+                            {{ $paquete->descripcion }}
+                        </p>
+
+                        <h4 class="fw-semibold fs-6 mt-2">Incluye:</h4>
+
+                        <ul class="text-secondary mb-4">
+                            @forelse($paquete->servicios as $servicio)
+                                <li>{{ $servicio->nombre }}</li>
+                            @empty
+                                <li>Servicios por confirmar.</li>
+                            @endforelse
+                        </ul>
+
+                        <a href="#contacto"
+                           class="btn btn-jardin mt-auto align-self-start">
+                            Cotizar
+                        </a>
+
                     </div>
-                @endforeach
+                </div>
+
+            @empty
+
+                <div class="col-12 text-center py-4">
+                    <p class="text-secondary mb-0">
+                        Próximamente encontrarás nuestros paquetes de jardinería.
+                    </p>
+                </div>
+
+            @endforelse
+
             </div>
 
         </div>
     </section>
+
 
     <section id="galeria" class="seccion">
         <div class="container">
