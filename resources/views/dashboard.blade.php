@@ -16,33 +16,31 @@
                 </div>
 
                 <nav class="space-y-2 p-4">
-                    <a href="{{ route('landing') }}"
-                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
-                        Página principal
+                    <a href="{{ route('dashboard') }}" class="block rounded-lg bg-white/15 px-4 py-3 font-semibold">
+                        Inicio
                     </a>
 
-                    <a href="{{ route('dashboard') }}"
-                        class="block rounded-lg bg-white/15 px-4 py-3 font-semibold">
-                            Inicio
-                    </a>
-
-                    <a href="{{ route('clientes.index') }}"
-                       class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
+                    <a href="{{ route('clientes.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
                         Clientes
                     </a>
 
-                    <a href="{{ route('admin.cotizaciones.index') }}" 
-                    class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('admin.cotizaciones.*') ? 'bg-white/15 font-semibold' : '' }}">
+                    <a href="{{ route('admin.cotizaciones.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('admin.cotizaciones.*') ? 'bg-white/15 font-semibold' : '' }}">
                         Cotizaciones
                     </a>
 
-                    <a href="{{ route('servicios.index') }}"
-                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('servicios.*') ? 'bg-white/15 font-semibold' : '' }}">
+                    <a href="{{ route('servicios.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('servicios.*') ? 'bg-white/15 font-semibold' : '' }}">
                         Servicios
                     </a>
 
-                    <a href="{{ route('equipos.index') }}"
-                        class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('equipos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                    <a href="{{ route('pagos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('pagos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        Pagos
+                    </a>
+
+                    <a href="{{ route('proyectos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('proyectos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        Proyectos
+                    </a>
+
+                    <a href="{{ route('equipos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('equipos.*') ? 'bg-white/15 font-semibold' : '' }}">
                         🛠️ Herramientas y equipos
                     </a>
 
@@ -59,6 +57,11 @@
                         <a href="{{ route('banners.index') }}"
                            class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
                             Banners
+                        </a>
+
+                        <a href="{{ route('paquetes.index') }}"
+                           class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('paquetes.*') ? 'bg-white/15 font-semibold' : '' }}">
+                            Paquetes
                         </a>
 
                         <a href="{{ route('usuarios.index') }}"
@@ -136,10 +139,10 @@
 
 
                     <a href="{{ route('servicios.index') }}"
-                        class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                       class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                         <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-green-100 text-2xl transition group-hover:bg-green-200">
-                        🌱             
-                         </div>
+                            🌱
+                        </div>
                         <h3 class="text-lg font-bold text-gray-800">Servicios</h3>
                         <p class="mt-2 text-sm leading-6 text-gray-500">
                             Consultar, registrar, editar y administrar servicios de jardinería.
@@ -150,9 +153,9 @@
                     </a>
 
                     <a href="{{ route('equipos.index') }}"
-                        class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                       class="group rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                         <div class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-amber-100 text-2xl transition group-hover:bg-amber-200">
-                        🛠️
+                            🛠️
                         </div>
                         <h3 class="text-lg font-bold text-gray-800">Herramientas y equipos</h3>
                         <p class="mt-2 text-sm leading-6 text-gray-500">

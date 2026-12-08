@@ -17,10 +17,6 @@
                 </div>
 
                 <nav class="space-y-2 p-4">
-                    <a href="{{ route('landing') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
-                        Página principal
-                    </a>
-
                     <a href="{{ route('dashboard') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15">
                         Inicio
                     </a>
@@ -37,15 +33,17 @@
                         Servicios
                     </a>
 
-                    <a href="{{ route('equipos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('equipos.*') ? 'bg-white/15 font-semibold' : '' }}">
-                        🛠️ Herramientas y equipos
+                    <a href="{{ route('pagos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('pagos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        Pagos
                     </a>
 
-                    {{--
                     <a href="{{ route('proyectos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('proyectos.*') ? 'bg-white/15 font-semibold' : '' }}">
                         Proyectos
                     </a>
-                    --}}
+
+                    <a href="{{ route('equipos.index') }}" class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('equipos.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        🛠️ Herramientas y equipos
+                    </a>
 
                     @if ($esAdmin)
                         <div class="px-4 pb-1 pt-5 text-xs font-bold uppercase tracking-wider text-green-200">

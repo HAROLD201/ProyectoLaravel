@@ -56,7 +56,7 @@
                         </div>
 
                         <x-dropdown-link :href="route('landing')">
-                            Página principal
+                            Modo Plebe
                         </x-dropdown-link>
 
                         <x-dropdown-link :href="route('profile.edit')">

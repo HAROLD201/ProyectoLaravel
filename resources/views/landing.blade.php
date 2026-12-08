@@ -26,15 +26,22 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
 
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="#servicios">Servicios</a>
+                        <a class="nav-link nav-link-elegante" href="#galeria">Galería</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="#paquetes">Paquetes</a>
+                        <a class="nav-link nav-link-elegante" href="#servicios">Servicios</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="#galeria">Galería</a>
+                        <a class="nav-link nav-link-elegante" href="#paquetes">Paquetes</a>
+                    </li>
+
+                    <li class="nav-item me-2">
+                        <a href="{{ route('cotizaciones.create') }}" class="btn-cotizar-nav">
+                            <i class="bi bi-file-earmark-text me-1"></i>
+                                Cotizar
+                        </a>
                     </li>
 
                     @guest
@@ -75,7 +82,7 @@
                                 @if (in_array(Auth::user()->rol, ['admin', 'empleado']))
                                     <li>
                                         <a class="dropdown-item" href="{{ route('dashboard') }}">
-                                            Panel administrativo
+                                            Modo GIGACHAD
                                         </a>
                                     </li>
                                 @else
@@ -101,15 +108,7 @@
                             </ul>
                         </li>
                     @endauth
-
-                    <li class="nav-item">
-                        <a class="btn btn-light rounded-pill fw-semibold"
-                           style="color:var(--verde);"
-                           href="#contacto">
-                            Cotizar
-                        </a>
-                    </li>
-
+                
                 </ul>
             </div>
         </div>
@@ -132,7 +131,7 @@
                         Servicios de jardinería y paisajismo para hogares y empresas, desde el diseño hasta el mantenimiento.
                     </p>
 
-                    <a href="#contacto"
+                    <a href="{{ route('cotizaciones.create') }}"
                        class="btn btn-light btn-lg rounded-pill fw-semibold"
                        style="color:var(--verde);">
                         Solicitar cotización
@@ -157,111 +156,6 @@
         </div>
     </header>
 
-    <section id="servicios" class="seccion">
-        <div class="container">
-
-            <h2 class="titulo display-6 fw-bold">Nuestros Servicios</h2>
-
-                         <p class="mb-5" style="max-width:560px;">
-                            Todo lo que tu jardín necesita en un solo lugar.
-                        </p>               
-
-            
-            <div class="row g-4">
-                @forelse ($servicios as $i => $servicio)
-                    <div class="col-md-6 col-lg-4">
-                        <div class="tarjeta">
-
-                        <span class="numero">
-                            {{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}
-                        </span>
-
-                    <h3 class="h5">{{ $servicio->nombre }}</h3>
-
-                        <p class="mb-0 text-secondary">
-                            {{ $servicio->descripcion ?: 'Consulta con nosotros para conocer más sobre este servicio.' }}
-                        </p>
-                        </div>
-                    </div>
-                @empty
-                    <div class="col-12 text-center py-4">
-                        <p class="text-secondary mb-0">
-                            Próximamente encontrarás nuestros servicios de jardinería.
-                        </p>
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </section>
-
-    
-<section id="paquetes" class="seccion fondo-menta">
-    <div class="container">
-
-        <h2 class="titulo display-6 fw-bold">Nuestros Paquetes</h2>
-
-        <p class="mb-5">
-            Elige el paquete que mejor se adapte a tu espacio.
-        </p>
-
-        <div class="row g-4">
-
-            @forelse ($paquetes as $paquete)
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="tarjeta d-flex flex-column h-100">
-
-                        @if($paquete->imagen)
-                            <img src="{{ asset('storage/'.$paquete->imagen) }}"
-                                 alt="{{ $paquete->nombre }}"
-                                 class="w-100 rounded-3 mb-3"
-                                 style="height:200px; object-fit:cover;">
-                        @endif
-
-                        <h3 class="h5">{{ $paquete->nombre }}</h3>
-
-                        <p class="fs-3 fw-semibold" style="color:var(--verde);">
-                            L {{ number_format($paquete->precio, 2) }}
-                        </p>
-
-                        <p class="text-secondary">
-                            {{ $paquete->descripcion }}
-                        </p>
-
-                        <h4 class="fw-semibold fs-6 mt-2">Incluye:</h4>
-
-                        <ul class="text-secondary mb-4">
-                            @forelse($paquete->servicios as $servicio)
-                                <li>{{ $servicio->nombre }}</li>
-                            @empty
-                                <li>Servicios por confirmar.</li>
-                            @endforelse
-                        </ul>
-
-                        <a href="#contacto"
-                           class="btn btn-jardin mt-auto align-self-start">
-                            Cotizar
-                        </a>
-
-                    </div>
-                </div>
-
-            @empty
-
-                <div class="col-12 text-center py-4">
-                    <p class="text-secondary mb-0">
-                        Próximamente encontrarás nuestros paquetes de jardinería.
-                    </p>
-                </div>
-
-            @endforelse
-
-            </div>
-
-        </div>
-    </section>
-
-
     <section id="galeria" class="seccion">
         <div class="container">
 
@@ -273,6 +167,82 @@
                     </p>
                 </div>
             </div>
+
+            <style>
+    .btn-cotizar-nav {
+        position: relative;
+        display: inline-block;
+        color: #F5F3EB !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 9px 12px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: none !important;
+        transition: color 0.25s ease;
+    }
+
+    .btn-cotizar-nav::after {
+        content: "";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 3px;
+        height: 2px;
+        background: #D5E8C9;
+        transform: scaleX(0);
+        transition: transform 0.25s ease;
+    }
+
+    .btn-cotizar-nav:hover {
+        color: #D5E8C9 !important;
+        background: transparent !important;
+    }
+
+    .btn-cotizar-nav:hover::after {
+        transform: scaleX(1);
+    }
+
+    .nav-link-elegante,
+.btn-cotizar-nav {
+    position: relative;
+    display: inline-block;
+    color: #F5F3EB !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 9px 12px !important;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: none !important;
+    transition: color 0.25s ease;
+}
+
+.nav-link-elegante::after,
+.btn-cotizar-nav::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 3px;
+    height: 2px;
+    background: #D5E8C9;
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+
+.nav-link-elegante:hover,
+.btn-cotizar-nav:hover {
+    color: #D5E8C9 !important;
+    background: transparent !important;
+}
+
+.nav-link-elegante:hover::after,
+.btn-cotizar-nav:hover::after {
+    transform: scaleX(1);
+}
+</style>
 
             @if($banners->isNotEmpty())
 
@@ -335,107 +305,115 @@
         </div>
     </section>
 
-    <section id="contacto" class="seccion fondo-menta">
+
+    <section id="servicios" class="seccion">
         <div class="container">
-            <div class="row g-5">
 
-                <div class="col-lg-6">
-                    <h2 class="titulo display-6 fw-bold">
-                        Solicita tu cotización
-                    </h2>
+            <h2 class="titulo display-6 fw-bold">Nuestros Servicios</h2>
 
-                    <p class="mb-4">
-                        Cuéntanos sobre tu jardín y te respondemos pronto.
-                    </p>
-
-                    <p class="fw-semibold mb-2">
-                        Teléfono: [0000-0000]
-                    </p>
-
-                    <p class="fw-semibold mb-2">
-                        Correo: [usuario@dominio.com]
-                    </p>
-
-                    <p class="fw-semibold">
-                        Ubicación: [Dirección completa]
-                    </p>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="tarjeta">
-                        @auth
-                            @if (session('exito'))
-                                <div class="alert alert-success">{{ session('exito') }}</div>
-                            @endif
-                        
-
-                        @if ($errors->any())
-                            <div class="alert alert-danger">
-                                <ul class="mb-0">
-                                    @foreach ($errors->all() as $error)
-                                        <li>{{ $error }}</li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        @endif
-
-                        <form method="POST" action="{{ route('cotizaciones.store') }}">
-                            @csrf
-
-                            <h3 class="h6 fw-bold">Servicios</h3>
-                            @foreach ($servicios as $servicio)
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <label for="servicio-{{ $servicio->id }}">
-                                        {{ $servicio->nombre }}
-                                        <small class="text-secondary">L {{ number_format($servicio->precio, 2) }}</small>
-                                    </label>
-                                    <input id="servicio-{{ $servicio->id }}" type="number" min="0" max="50"
-                                            name="servicios[{{ $servicio->id }}]"
-                                            value="{{ old('servicios.' . $servicio->id, 0) }}"
-                                            class="form-control" style="width:80px;">
-                                </div>
-                            @endforeach
-
-                            <h3 class="h6 fw-bold mt-4">Paquetes</h3>
-                            @foreach ($paquetes as $paquete)
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <label for="paquete-{{ $paquete->id }}">
-                                        {{ $paquete->nombre }}
-                                        <small class="text-secondary">L {{ number_format($paquete->precio, 2) }}</small>
-                                    </label>
-                                    <input id="paquete-{{ $paquete->id }}" type="number" min="0" max="50"
-                                            name="paquetes[{{ $paquete->id }}]"
-                                            value="{{ old('paquetes.' . $paquete->id, 0) }}"
-                                            class="form-control" style="width:80px;">
-                                </div>
-                            @endforeach
-
-                            <div class="mb-3 mt-4">
-                                <label for="mensaje" class="form-label">Mensaje (opcional)</label>
-                                <textarea id="mensaje" name="mensaje" rows="3" class="form-control">{{ old('mensaje') }}</textarea>
-                            </div>
-
-                            <button type="submit" class="btn btn-jardin">Enviar solicitud</button>
-                        </form>
-                    @else
-                        <div class="text-center py-4 px-2">
-                            <h3 class="h4 titulo mb-2">Inicia sesión para cotizar</h3>
-                            <p class="text-secondary mb-4">
-                                Así puedes elegir varios servicios y paquetes y enviarnos tu solicitud en un solo paso.
-                            </p>
-                            <a href="{{ route('login') }}" class="btn btn-jardin btn-lg">Iniciar sesión para cotizar</a>
-                            <p class="small text-secondary mt-3 mb-0">
-                                ¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate aquí</a>
-                            </p>
-                        </div>
-                    @endif
-                </div>
+                         <p class="mb-5" style="max-width:560px;">
+                            Todo lo que tu jardín necesita en un solo lugar.
+                        </p>            
                 
+            <div class="row g-4">
+                @forelse ($servicios as $i => $servicio)
+            <div class="col-md-6 col-lg-4">
+                    <div class="tarjeta h-100">
 
+                    <span class="numero">
+                        {{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}
+                    </span>
+
+                    <h3 class="h5">{{ $servicio->nombre }}</h3>
+
+                    <p class="mb-3 text-secondary">
+                        {{ $servicio->descripcion ?: 'Consulta con nosotros para conocer más sobre este servicio.' }}
+                    </p>
+
+                    <p class="mb-0 fw-bold fs-5" style="color: var(--verde);">
+                        L {{ number_format($servicio->precio, 2) }}
+                    </p>
+
+                </div>
+            </div>
+                @empty
+                    <div class="col-12 text-center py-4">
+                        <p class="text-secondary mb-0">
+                            Próximamente encontrarás nuestros servicios de jardinería.
+                        </p>
+                    </div>
+                @endforelse
             </div>
         </div>
     </section>
 
+
+<section id="paquetes" class="seccion fondo-menta">
+    <div class="container">
+
+        <h2 class="titulo display-6 fw-bold">Nuestros Paquetes</h2>
+
+        <p class="mb-5">
+            Elige el paquete que mejor se adapte a tu espacio.
+        </p>
+
+        <div class="row g-4">
+
+            @forelse ($paquetes as $paquete)
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="tarjeta d-flex flex-column h-100">
+
+                        @if($paquete->imagen)
+                            <img src="{{ asset('storage/'.$paquete->imagen) }}"
+                                 alt="{{ $paquete->nombre }}"
+                                 class="w-100 rounded-3 mb-3"
+                                 style="height:200px; object-fit:cover;">
+                        @endif
+
+                        <h3 class="h5">{{ $paquete->nombre }}</h3>
+
+                        <p class="fs-3 fw-semibold" style="color:var(--verde);">
+                            L {{ number_format($paquete->precio, 2) }}
+                        </p>
+
+                        <p class="text-secondary">
+                            {{ $paquete->descripcion }}
+                        </p>
+
+                        <h4 class="fw-semibold fs-6 mt-2">Incluye:</h4>
+
+                        <ul class="text-secondary mb-4">
+                            @forelse($paquete->servicios as $servicio)
+                                <li>{{ $servicio->nombre }}</li>
+                            @empty
+                                <li>Servicios por confirmar.</li>
+                            @endforelse
+                        </ul>
+
+                        <a href="{{ route('cotizaciones.create') }}"
+                           class="btn btn-jardin mt-auto align-self-start">
+                            Cotizar
+                        </a>
+
+                    </div>
+                </div>
+
+            @empty
+
+                <div class="col-12 text-center py-4">
+                    <p class="text-secondary mb-0">
+                        Próximamente encontrarás nuestros paquetes de jardinería.
+                    </p>
+                </div>
+
+            @endforelse
+
+            </div>
+
+        </div>
+    </section>
+    
     <style>
         .galeria-contenedor {
             position: relative;

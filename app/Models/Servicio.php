@@ -34,4 +34,14 @@ class Servicio extends Model
             'paquete_id'
         )->withTimestamps();
     }
+
+    public function proyectos(): BelongsToMany
+    {
+    return $this->belongsToMany(
+        Proyecto::class,
+        'proyecto_servicio',
+        'servicio_id',
+        'proyecto_id'
+    )->withTimestamps();
+    }
 }

@@ -26,4 +26,10 @@ class Paquete extends Model
             'servicio_id'
         )->withTimestamps();
     }
+
+    public function proyectos()
+    {
+    return $this->hasMany(Proyecto::class);
+    }
+
 }
