@@ -31,6 +31,11 @@
                         Clientes
                     </a>
 
+                    <a href="{{ route('admin.cotizaciones.index') }}" 
+                    class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('admin.cotizaciones.*') ? 'bg-white/15 font-semibold' : '' }}">
+                        Cotizaciones
+                    </a>
+
                     <a href="{{ route('servicios.index') }}"
                         class="block rounded-lg px-4 py-3 transition hover:bg-white/15 {{ request()->routeIs('servicios.*') ? 'bg-white/15 font-semibold' : '' }}">
                         Servicios
