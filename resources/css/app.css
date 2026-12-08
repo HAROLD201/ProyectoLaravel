@@ -1,11 +1,111 @@
-@import 'tailwindcss';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+.carrusel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.cinta {
+    display: flex;
+    width: 100%;
+    transition: transform 600ms ease;
+}
+
+.slide {
+    position: relative;
+    display: flex;
+    flex: 0 0 100%;
+    min-height: 65vh;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    background: #254b2a;
+}
+
+.slide-image,
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slide-image {
+    object-fit: cover;
+}
+
+.slide-overlay {
+    background: linear-gradient(90deg, rgb(0 0 0 / 65%), rgb(0 0 0 / 15%));
+}
+
+.slide-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+}
+
+.slide-content h1 {
+    max-width: 760px;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+}
+
+.slide-content p {
+    max-width: 650px;
+}
+
+.carrusel-btn {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: rgb(0 0 0 / 45%);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.carrusel-btn-left {
+    left: 1rem;
+}
+
+.carrusel-btn-right {
+    right: 1rem;
+}
+
+.carrusel-index {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 1.25rem;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+}
+
+.index-btn {
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.index-btn.active {
+    background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cinta {
+        transition: none;
+    }
 }
