@@ -162,31 +162,9 @@
 
             <h2 class="titulo display-6 fw-bold">Nuestros Servicios</h2>
 
-<<<<<<< HEAD
-                            <h3 class="h5">{{ $servicio[0] }}</h3>
-
-                            <p class="mb-0 text-secondary">
-                                {{ $servicio[1] }}
-                            </p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    
-    <section id="paquetes" class="seccion fondo-menta">
-        <div class="container">
-            <h2 class="titulo display-6 fw-bold">Paquetes</h2>
-
-            <p class="mb-5">
-                Elige el plan que mejor se adapte a tu espacio.
-=======
-            <p class="mb-5" style="max-width:560px;">
-                Todo lo que tu jardín necesita en un solo lugar.
->>>>>>> origin/Harold
-            </p>
+                         <p class="mb-5" style="max-width:560px;">
+                            Todo lo que tu jardín necesita en un solo lugar.
+                        </p>               
 
             
             <div class="row g-4">
@@ -385,28 +363,74 @@
 
                 <div class="col-lg-6">
                     <div class="tarjeta">
+                        @auth
+                            @if (session('exito'))
+                                <div class="alert alert-success">{{ session('exito') }}</div>
+                            @endif
+                        
 
-                        <div class="mb-3">
-                            <label for="nombre" class="form-label">Nombre</label>
-                            <input id="nombre" type="text" class="form-control">
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form method="POST" action="{{ route('cotizaciones.store') }}">
+                            @csrf
+
+                            <h3 class="h6 fw-bold">Servicios</h3>
+                            @foreach ($servicios as $servicio)
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="servicio-{{ $servicio->id }}">
+                                        {{ $servicio->nombre }}
+                                        <small class="text-secondary">L {{ number_format($servicio->precio, 2) }}</small>
+                                    </label>
+                                    <input id="servicio-{{ $servicio->id }}" type="number" min="0" max="50"
+                                            name="servicios[{{ $servicio->id }}]"
+                                            value="{{ old('servicios.' . $servicio->id, 0) }}"
+                                            class="form-control" style="width:80px;">
+                                </div>
+                            @endforeach
+
+                            <h3 class="h6 fw-bold mt-4">Paquetes</h3>
+                            @foreach ($paquetes as $paquete)
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="paquete-{{ $paquete->id }}">
+                                        {{ $paquete->nombre }}
+                                        <small class="text-secondary">L {{ number_format($paquete->precio, 2) }}</small>
+                                    </label>
+                                    <input id="paquete-{{ $paquete->id }}" type="number" min="0" max="50"
+                                            name="paquetes[{{ $paquete->id }}]"
+                                            value="{{ old('paquetes.' . $paquete->id, 0) }}"
+                                            class="form-control" style="width:80px;">
+                                </div>
+                            @endforeach
+
+                            <div class="mb-3 mt-4">
+                                <label for="mensaje" class="form-label">Mensaje (opcional)</label>
+                                <textarea id="mensaje" name="mensaje" rows="3" class="form-control">{{ old('mensaje') }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-jardin">Enviar solicitud</button>
+                        </form>
+                    @else
+                        <div class="text-center py-4 px-2">
+                            <h3 class="h4 titulo mb-2">Inicia sesión para cotizar</h3>
+                            <p class="text-secondary mb-4">
+                                Así puedes elegir varios servicios y paquetes y enviarnos tu solicitud en un solo paso.
+                            </p>
+                            <a href="{{ route('login') }}" class="btn btn-jardin btn-lg">Iniciar sesión para cotizar</a>
+                            <p class="small text-secondary mt-3 mb-0">
+                                ¿No tienes cuenta? <a href="{{ route('register') }}">Regístrate aquí</a>
+                            </p>
                         </div>
-
-                        <div class="mb-3">
-                            <label for="telefono" class="form-label">Teléfono</label>
-                            <input id="telefono" type="text" class="form-control">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="mensaje" class="form-label">Mensaje</label>
-                            <textarea id="mensaje" rows="4" class="form-control"></textarea>
-                        </div>
-
-                        <button type="button" class="btn btn-jardin">
-                            Enviar solicitud
-                        </button>
-
-                    </div>
+                    @endif
                 </div>
+                
 
             </div>
         </div>

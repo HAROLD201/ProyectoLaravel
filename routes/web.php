@@ -12,6 +12,8 @@ use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\CotizacionController;
+use App\Http\Controllers\CotizacionAdminController;
 
 Route::get('/', function () {
     $banners = Banner::query()
@@ -49,12 +51,17 @@ Route::middleware(['auth', 'verified', 'role:admin,empleado'])->group(function (
     Route::resource('clientes', ClienteController::class);
     Route::resource('servicios', ServicioController::class);
     Route::resource('equipos', EquipoController::class);
+    Route::get('/admin/cotizaciones', [CotizacionAdminController::class, 'index'])->name('admin.cotizaciones.index');
+    Route::get('/admin/cotizaciones/{cotizacion}', [CotizacionAdminController::class, 'show'])->name('admin.cotizaciones.show');
+    Route::patch('/admin/cotizaciones/{cotizacion}/aprobar', [CotizacionAdminController::class, 'aprobar'])->name('admin.cotizaciones.aprobar');
+    Route::patch('/admin/cotizaciones/{cotizacion}/rechazar', [CotizacionAdminController::class, 'rechazar'])->name('admin.cotizaciones.rechazar');
 });
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::post('/cotizaciones', [CotizacionController::class, 'store'])->name('cotizaciones.store');
 });
 
 Route::get('/redes-sociales', function () {

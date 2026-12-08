@@ -247,11 +247,6 @@
 
     @yield('contenido')
 
-<<<<<<< HEAD
-    <footer class="text-center text-white py-4" style="background:#17261D;">
-        <small>© 2026 Jardinería Alden Paz. Todos los derechos reservados.</small>
-    </footer>
-=======
     <footer class="footer-jardin">
         <div class="container">
             <div class="row g-4">
@@ -297,7 +292,6 @@
                     </a>
                 </div>
         </footer>
->>>>>>> origin/Harold
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
